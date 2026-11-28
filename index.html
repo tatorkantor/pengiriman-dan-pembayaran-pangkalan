@@ -6,24 +6,27 @@
     <title>LPG 3 KG - Informasi Pengiriman dan Pembayaran</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <style>
+        /* Tema: Slate Grid UI (Soft Maskulin) */
         :root {
-            --bg-canvas: #f6f4ef;
+            --bg-canvas: #eef2f5;
             --bg-surface: #ffffff;
-            --bg-subtle: #efece4;
-            --bg-accent-soft: #eef3ef;
-            --bg-gold-soft: #f9f4e8;
-            --ink-primary: #1f2421;
-            --ink-secondary: #5c635e;
-            --ink-muted: #8c918d;
-            --accent-primary: #243b2e;
-            --accent-primary-hover: #1b2e23;
-            --accent-gold: #a68546;
-            --accent-gold-border: #e3d3ae;
-            --accent-success: #237a4b;
-            --accent-danger: #a8382b;
-            --accent-wa: #269952;
-            --border-hairline: #e4dfd5;
-            --border-strong: #cfc8ba;
+            --bg-subtle: #f6f8fa;
+            --bg-accent-soft: #eaf1f8;
+            --bg-gold-soft: #eef3f8;
+            --ink-primary: #1f2933;
+            --ink-secondary: #52606d;
+            --ink-muted: #7b8794;
+            --accent-primary: #243447;
+            --accent-primary-hover: #1b2838;
+            --accent-steel: #3b6998;
+            --accent-steel-border: #c8d5e3;
+            --accent-success: #2b7a5b;
+            --accent-danger: #9e2a2b;
+            --accent-wa: #2b7a5b;
+            --border-hairline: #d5dde4;
+            --border-strong: #b8c6d4;
+            --shadow-card: 0 8px 24px rgba(31, 45, 61, 0.06);
+            --shadow-sm: 0 2px 8px rgba(31, 45, 61, 0.05);
         }
 
         * {
@@ -35,63 +38,81 @@
         }
 
         body {
-            background-color: var(--bg-canvas);
+            background: linear-gradient(180deg, #e7edf2 0%, var(--bg-canvas) 100%);
             color: var(--ink-primary);
             display: flex;
             justify-content: center;
-            padding: 20px 14px 205px 14px;
+            padding: 18px 12px 210px 12px;
             -webkit-font-smoothing: antialiased;
         }
 
         .app-container {
             width: 100%;
-            max-width: 440px;
+            max-width: 460px;
         }
 
-        /* Header Mewah & Minimalis */
+        /* Header Slate Grid UI */
         header {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: 16px;
+            padding: 16px 14px;
+            margin-bottom: 14px;
             text-align: center;
-            margin-bottom: 18px;
-            padding-top: 4px;
+            box-shadow: var(--shadow-card);
         }
 
         header h1 {
-            font-size: 28px;
+            font-size: 24px;
             font-weight: 800;
-            letter-spacing: -0.4px;
-            color: var(--ink-primary);
+            letter-spacing: 0.4px;
+            color: var(--accent-primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        header h1::before {
+            content: "";
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background-color: var(--accent-steel);
+            flex-shrink: 0;
         }
 
         header p {
             font-size: 13px;
             color: var(--ink-secondary);
-            margin-top: 3px;
+            margin-top: 4px;
             font-weight: 500;
         }
 
         .header-date {
             font-size: 12.5px;
             font-weight: 700;
-            color: var(--accent-primary);
+            color: var(--accent-steel);
             margin-top: 8px;
             letter-spacing: 0.2px;
         }
 
-        /* Banner Penting Soft Gold */
+        /* Banner Penting Soft Slate */
         .important-notice {
             display: flex;
             align-items: flex-start;
             justify-content: space-between;
             gap: 10px;
             background-color: var(--bg-gold-soft);
-            border: 1px solid var(--accent-gold-border);
-            border-radius: 14px;
-            padding: 11px 14px;
+            border: 1px solid var(--accent-steel-border);
+            border-left: 4px solid var(--accent-steel);
+            border-radius: 12px;
+            padding: 10px 12px;
             margin-top: 12px;
             text-align: left;
             font-size: 12px;
             line-height: 1.5;
-            color: #4a3c1d;
+            color: var(--accent-primary);
         }
 
         .important-notice.hidden-notice {
@@ -103,17 +124,17 @@
         }
 
         .important-notice-text strong {
-            color: #7a5d22;
-            font-weight: 700;
+            color: var(--accent-steel);
+            font-weight: 800;
         }
 
         .btn-close-notice {
-            background: rgba(166, 133, 70, 0.14);
+            background: rgba(59, 105, 152, 0.12);
             border: none;
-            color: #6b5220;
+            color: var(--accent-primary);
             width: 22px;
             height: 22px;
-            border-radius: 50%;
+            border-radius: 6px;
             font-size: 15px;
             font-weight: 700;
             line-height: 1;
@@ -124,12 +145,12 @@
             flex-shrink: 0;
         }
 
-        /* Popup Notifikasi Soft Flat */
+        /* Popup Notifikasi */
         .popup-backdrop {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(31, 36, 33, 0.36);
+            background: rgba(31, 45, 61, 0.42);
             z-index: 400;
             align-items: center;
             justify-content: center;
@@ -142,16 +163,17 @@
 
         .popup-box {
             background: var(--bg-surface);
-            border-radius: 20px;
+            border-radius: 16px;
             width: 100%;
             max-width: 356px;
-            padding: 22px 20px;
+            padding: 20px 18px;
             border: 1px solid var(--border-hairline);
+            box-shadow: var(--shadow-card);
             text-align: center;
         }
 
         .popup-title {
-            font-size: 16.5px;
+            font-size: 16px;
             font-weight: 800;
             color: var(--accent-primary);
             margin-bottom: 8px;
@@ -169,28 +191,29 @@
         }
 
         .btn-popup-ok {
-            background: var(--accent-primary);
+            background: var(--accent-steel);
             color: #ffffff;
             border: none;
-            border-radius: 999px;
-            padding: 10px 28px;
+            border-radius: 10px;
+            padding: 10px 26px;
             font-size: 13px;
             font-weight: 700;
             letter-spacing: 0.3px;
             cursor: pointer;
         }
 
-        /* Kartu Pembungkus Soft Flat */
+        /* Kartu Pembungkus Slate Grid UI */
         .wrapper-card {
             background-color: var(--bg-subtle);
             border: 1px solid var(--border-hairline);
-            border-radius: 20px;
-            margin-bottom: 14px;
+            border-radius: 16px;
+            margin-bottom: 12px;
+            box-shadow: var(--shadow-sm);
             overflow: hidden;
         }
 
         .wrapper-header {
-            padding: 15px 18px;
+            padding: 13px 15px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -202,13 +225,14 @@
 
         .wrapper-card.open .wrapper-header {
             border-bottom: 1px solid var(--border-hairline);
+            background-color: #fafbfd;
         }
 
         .wrapper-title {
-            font-size: 14.5px;
+            font-size: 14px;
             font-weight: 700;
             letter-spacing: -0.1px;
-            color: var(--ink-primary);
+            color: var(--accent-primary);
             line-height: 1.3;
         }
 
@@ -216,12 +240,12 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--accent-primary);
+            color: var(--accent-steel);
             background: var(--bg-accent-soft);
-            border: 1px solid #dce6de;
+            border: 1px solid var(--accent-steel-border);
             width: 32px;
             height: 32px;
-            border-radius: 50%;
+            border-radius: 9px;
             flex-shrink: 0;
         }
 
@@ -246,7 +270,7 @@
 
         /* Keadaan Redup & Terkunci saat Tersimpan */
         .locked-section {
-            opacity: 0.56;
+            opacity: 0.58;
             pointer-events: none;
             user-select: none;
         }
@@ -263,17 +287,17 @@
         .btn-card-save,
         .btn-card-edit,
         .btn-card-delete {
-            border-radius: 12px;
-            padding: 8.5px 16px;
+            border-radius: 10px;
+            padding: 8.5px 15px;
             font-size: 12.5px;
             font-weight: 700;
             cursor: pointer;
         }
 
         .btn-card-save {
-            background: var(--accent-primary);
+            background: var(--accent-steel);
             color: #ffffff;
-            border: 1px solid var(--accent-primary);
+            border: 1px solid var(--accent-steel);
         }
 
         .btn-card-save:disabled {
@@ -283,7 +307,7 @@
 
         .btn-card-edit {
             background: var(--bg-surface);
-            color: var(--ink-primary);
+            color: var(--accent-primary);
             border: 1px solid var(--border-strong);
         }
 
@@ -295,19 +319,19 @@
         .btn-card-delete {
             background: var(--bg-surface);
             color: var(--accent-danger);
-            border: 1px solid #e3b8b3;
+            border: 1px solid #e5b4b0;
         }
 
         /* Form Informasi Pengiriman */
         .info-card {
             background-color: var(--bg-surface);
             border: 1px solid var(--border-hairline);
-            border-radius: 16px;
-            padding: 15px 14px;
+            border-radius: 12px;
+            padding: 14px 12px;
         }
 
         .form-group {
-            margin-bottom: 14px;
+            margin-bottom: 13px;
         }
 
         .form-group:last-child {
@@ -316,14 +340,14 @@
 
         .form-row {
             display: grid;
-            grid-template-columns: 106px 10px 1fr;
+            grid-template-columns: 104px 10px 1fr;
             align-items: center;
             gap: 4px;
         }
 
         .form-label {
-            font-size: 13px;
-            font-weight: 600;
+            font-size: 12.5px;
+            font-weight: 700;
             color: var(--ink-secondary);
         }
 
@@ -343,13 +367,13 @@
         .form-input {
             width: 100%;
             height: 40px;
-            border: 1px solid var(--border-hairline);
-            border-radius: 12px;
-            padding: 0 36px 0 12px;
-            font-size: 13.5px;
+            border: 1px solid var(--border-strong);
+            border-radius: 9px;
+            padding: 0 36px 0 11px;
+            font-size: 13px;
             font-weight: 600;
             color: var(--ink-primary);
-            background-color: #faf9f6;
+            background-color: var(--bg-subtle);
             outline: none;
         }
 
@@ -359,17 +383,17 @@
         }
 
         .form-input.no-clear {
-            padding-right: 12px;
+            padding-right: 11px;
         }
 
         .form-input:focus {
             background-color: var(--bg-surface);
-            border-color: var(--accent-gold);
+            border-color: var(--accent-steel);
         }
 
         .form-input.locked-input {
             background-color: var(--bg-accent-soft);
-            border-color: #dce6de;
+            border-color: var(--accent-steel-border);
             color: var(--accent-primary);
             font-weight: 700;
             cursor: not-allowed;
@@ -386,10 +410,10 @@
             right: 8px;
             width: 22px;
             height: 22px;
-            border-radius: 50%;
+            border-radius: 6px;
             border: none;
-            background: var(--bg-subtle);
-            color: var(--ink-secondary);
+            background: #dce4ec;
+            color: var(--accent-primary);
             font-size: 14px;
             font-weight: 700;
             line-height: 1;
@@ -421,13 +445,13 @@
         .date-formatted-view {
             width: 100%;
             height: 40px;
-            border: 1px solid var(--border-hairline);
-            border-radius: 12px;
-            padding: 0 12px;
-            font-size: 13.5px;
+            border: 1px solid var(--border-strong);
+            border-radius: 9px;
+            padding: 0 11px;
+            font-size: 13px;
             font-weight: 600;
             color: var(--ink-primary);
-            background-color: #faf9f6;
+            background-color: var(--bg-subtle);
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -443,7 +467,7 @@
             flex-wrap: wrap;
             gap: 6px;
             margin-top: 8px;
-            padding-left: 120px;
+            padding-left: 118px;
         }
 
         .chip-container.hidden-chips {
@@ -451,11 +475,11 @@
         }
 
         .chip-btn {
-            border: 1px solid var(--border-hairline);
-            background-color: #faf9f6;
-            color: var(--ink-primary);
-            border-radius: 999px;
-            padding: 5px 11px;
+            border: 1px solid var(--border-strong);
+            background-color: var(--bg-surface);
+            color: var(--accent-primary);
+            border-radius: 8px;
+            padding: 5px 10px;
             font-size: 11.5px;
             font-weight: 700;
             cursor: pointer;
@@ -463,8 +487,8 @@
 
         .chip-btn:hover {
             background-color: var(--bg-accent-soft);
-            border-color: #c8d6cb;
-            color: var(--accent-primary);
+            border-color: var(--accent-steel);
+            color: var(--accent-steel);
         }
 
         /* Kartu Display Rincian Utama */
@@ -472,11 +496,11 @@
             position: sticky;
             top: 10px;
             z-index: 50;
-            background: var(--accent-primary);
+            background: linear-gradient(135deg, #243447 0%, #324a63 100%);
             color: #ffffff;
-            border: 1px solid #355241;
-            border-radius: 16px;
-            padding: 14px 16px;
+            border: 1px solid var(--accent-primary);
+            border-radius: 12px;
+            padding: 13px 14px;
             margin-bottom: 12px;
             text-align: center;
         }
@@ -490,14 +514,14 @@
         /* Daftar Pecahan */
         .calc-card {
             background-color: var(--bg-surface);
-            border-radius: 16px;
+            border-radius: 12px;
             border: 1px solid var(--border-hairline);
             overflow: hidden;
         }
 
         .calc-row {
-            padding: 12px 13px;
-            border-bottom: 1px solid #f0ede6;
+            padding: 11px 12px;
+            border-bottom: 1px solid #e6ecf2;
             cursor: pointer;
         }
 
@@ -524,12 +548,12 @@
 
         .denom-rp {
             font-size: 11px;
-            color: var(--accent-gold);
+            color: var(--accent-steel);
             font-weight: 700;
         }
 
         .denom-val {
-            font-size: 16.5px;
+            font-size: 16px;
             font-weight: 800;
             color: var(--ink-primary);
             letter-spacing: -0.2px;
@@ -545,12 +569,12 @@
         .btn-step {
             width: 30px;
             height: 30px;
-            border-radius: 50%;
+            border-radius: 8px;
             border: 1px solid var(--border-strong);
-            background: var(--bg-surface);
+            background: var(--bg-subtle);
             font-size: 16px;
             font-weight: 700;
-            color: var(--ink-primary);
+            color: var(--accent-primary);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -560,18 +584,18 @@
         .qty-input {
             width: 44px;
             height: 30px;
-            border: 1px solid var(--border-hairline);
-            border-radius: 9px;
+            border: 1px solid var(--border-strong);
+            border-radius: 8px;
             text-align: center;
-            font-size: 14.5px;
+            font-size: 14px;
             font-weight: 700;
             color: var(--ink-primary);
-            background: #faf9f6;
+            background: var(--bg-surface);
         }
 
         .subtotal-col {
             text-align: right;
-            font-size: 13.5px;
+            font-size: 13px;
             font-weight: 700;
             color: var(--ink-primary);
         }
@@ -588,7 +612,7 @@
             gap: 6px;
             margin-top: 10px;
             padding-top: 10px;
-            border-top: 1px dashed #d6dfd8;
+            border-top: 1px dashed var(--border-strong);
         }
 
         .calc-row.open .row-quick-drawer {
@@ -596,11 +620,11 @@
         }
 
         .btn-quick {
-            padding: 8px 0;
-            border-radius: 9px;
-            border: 1px solid #d2ded5;
-            background: var(--bg-surface);
-            font-size: 12.5px;
+            padding: 7px 0;
+            border-radius: 8px;
+            border: 1px solid var(--accent-steel-border);
+            background: var(--bg-accent-soft);
+            font-size: 12px;
             font-weight: 700;
             color: var(--accent-primary);
             cursor: pointer;
@@ -609,21 +633,22 @@
         /* Kartu Informasi Pembayaran (Rincian Pecahan) */
         .breakdown-card {
             background-color: var(--bg-surface);
-            border-radius: 16px;
+            border-radius: 12px;
             border: 1px solid var(--border-hairline);
             margin-top: 12px;
             overflow: hidden;
         }
 
         .breakdown-header {
-            padding: 12px 15px;
+            padding: 11px 14px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             cursor: pointer;
-            font-size: 13.5px;
+            font-size: 13px;
             font-weight: 700;
-            color: var(--ink-primary);
+            color: var(--accent-primary);
+            background-color: #e2e9f0;
             user-select: none;
         }
 
@@ -634,8 +659,8 @@
 
         .breakdown-body {
             display: none;
-            border-top: 1px solid #f0ede6;
-            padding: 6px 15px 10px;
+            border-top: 1px solid var(--border-hairline);
+            padding: 6px 14px 10px;
         }
 
         .breakdown-card.open .breakdown-body {
@@ -651,7 +676,7 @@
             padding: 6px 2px;
             font-size: 13px;
             color: var(--ink-primary);
-            border-bottom: 1px solid #f5f2ec;
+            border-bottom: 1px solid #edf2f7;
         }
 
         .excel-table tr:last-child td {
@@ -670,8 +695,8 @@
         .photo-card {
             background-color: var(--bg-surface);
             border: 1px solid var(--border-hairline);
-            border-radius: 16px;
-            padding: 14px;
+            border-radius: 12px;
+            padding: 13px;
         }
 
         .photo-choice-grid {
@@ -690,11 +715,11 @@
             align-items: center;
             justify-content: center;
             gap: 6px;
-            padding: 10px 10px;
-            border-radius: 12px;
+            padding: 10px;
+            border-radius: 10px;
             border: 1px solid var(--border-strong);
-            background-color: #faf9f6;
-            color: var(--ink-primary);
+            background-color: var(--bg-subtle);
+            color: var(--accent-primary);
             font-size: 12.5px;
             font-weight: 700;
             cursor: pointer;
@@ -702,8 +727,8 @@
 
         .btn-photo-choice:hover:not(:disabled) {
             background-color: var(--bg-accent-soft);
-            border-color: #c8d6cb;
-            color: var(--accent-primary);
+            border-color: var(--accent-steel);
+            color: var(--accent-steel);
         }
 
         .btn-photo-choice:disabled {
@@ -713,9 +738,9 @@
 
         .photo-preview-box {
             margin-top: 12px;
-            background-color: #f2efe8;
+            background-color: var(--bg-subtle);
             border: 1px solid var(--border-hairline);
-            border-radius: 14px;
+            border-radius: 12px;
             padding: 10px;
             display: none;
         }
@@ -725,10 +750,9 @@
             justify-content: center;
         }
 
-        /* Bingkai Foto Putih Tipis Berukuran Sedang + Nama Bukti Foto di Tengah Bawah */
         .photo-white-frame {
             background-color: #ffffff;
-            border: 1.5px solid #e2ddd3;
+            border: 1.5px solid var(--border-strong);
             border-radius: 8px;
             padding: 6px 6px 8px 6px;
             max-width: 250px;
@@ -755,10 +779,10 @@
 
         .photo-empty-placeholder {
             margin-top: 12px;
-            padding: 20px 12px;
+            padding: 18px 12px;
             border: 1px dashed var(--border-strong);
-            border-radius: 14px;
-            background-color: #faf9f6;
+            border-radius: 12px;
+            background-color: var(--bg-subtle);
             text-align: center;
             font-size: 12px;
             color: var(--ink-muted);
@@ -768,15 +792,15 @@
             display: none;
         }
 
-        /* Dock Bawah Soft Flat */
+        /* Dock Bawah Slate Grid UI */
         .bottom-dock {
             position: fixed;
             bottom: 0;
             left: 0;
             right: 0;
-            background: rgba(246, 244, 239, 0.96);
+            background: rgba(238, 242, 245, 0.96);
             border-top: 1px solid var(--border-hairline);
-            padding: 10px 14px 14px;
+            padding: 10px 12px 14px;
             display: flex;
             justify-content: center;
             z-index: 100;
@@ -784,17 +808,18 @@
 
         .dock-inner {
             width: 100%;
-            max-width: 440px;
+            max-width: 460px;
         }
 
         .summary-card {
             background-color: var(--bg-surface);
-            border-radius: 16px;
+            border-radius: 12px;
             border: 1px solid var(--border-hairline);
-            padding: 12px 16px;
+            box-shadow: var(--shadow-sm);
+            padding: 11px 14px;
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 5px;
         }
 
         .summary-line {
@@ -805,15 +830,15 @@
         }
 
         .summary-line .label-row {
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: 600;
             color: var(--ink-secondary);
         }
 
         .summary-line .val-row {
-            font-size: 14px;
+            font-size: 13.5px;
             font-weight: 800;
-            color: var(--ink-primary);
+            color: var(--accent-primary);
         }
 
         .summary-line .val-row.positive {
@@ -827,12 +852,12 @@
         .action-buttons {
             display: flex;
             gap: 8px;
-            margin-top: 10px;
+            margin-top: 9px;
         }
 
         .btn-action {
-            padding: 11.5px 10px;
-            border-radius: 999px;
+            padding: 11px 10px;
+            border-radius: 10px;
             font-size: 12.5px;
             font-weight: 700;
             letter-spacing: 0.2px;
@@ -841,7 +866,7 @@
         }
 
         .btn-jpg {
-            background-color: var(--accent-primary);
+            background: linear-gradient(135deg, #243447 0%, #3b6998 100%);
             color: #ffffff;
             flex: 1.2;
         }
@@ -855,60 +880,60 @@
         .btn-reset {
             background-color: var(--bg-surface);
             color: var(--accent-danger);
-            border: 1px solid #e3b8b3;
+            border: 1px solid #e5b4b0;
             flex: 0.85;
         }
 
-        /* Template Struk JPG Tersembunyi (Gaya Soft Luxury Flat) */
+        /* Template Struk JPG Tersembunyi (Slate Grid UI) */
         .receipt-render-sandbox {
             position: fixed;
             left: -9999px;
             top: 0;
             width: 480px;
-            background-color: #f6f4ef;
+            background-color: #eef2f5;
             padding: 18px;
             z-index: -1;
         }
 
         .receipt-outer-frame {
-            border: 1.5px solid #c9c0ae;
-            border-radius: 18px;
+            border: 1.5px solid #b8c6d4;
+            border-radius: 16px;
             background-color: #ffffff;
-            padding: 22px 18px 18px 18px;
-            color: #1f2421;
+            padding: 20px 18px 18px 18px;
+            color: #1f2933;
         }
 
         .receipt-header {
             text-align: center;
-            margin-bottom: 16px;
+            margin-bottom: 15px;
         }
 
         .receipt-header h2 {
-            font-size: 24px;
+            font-size: 22px;
             font-weight: 800;
-            letter-spacing: -0.3px;
-            color: #1f2421;
+            letter-spacing: 0.3px;
+            color: #1f2d3d;
         }
 
         .receipt-header .receipt-subtitle {
-            font-size: 13.5px;
-            color: #5c635e;
+            font-size: 13px;
+            color: #52606d;
             margin-top: 3px;
             font-weight: 500;
         }
 
         .receipt-header .receipt-date {
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: 700;
-            color: #243b2e;
+            color: #3b6998;
             margin-top: 4px;
         }
 
         .receipt-box {
-            border: 1px solid #e4dfd5;
-            border-radius: 14px;
-            background-color: #faf9f6;
-            padding: 13px 14px;
+            border: 1px solid #d5dde4;
+            border-radius: 12px;
+            background-color: #f6f8fa;
+            padding: 12px 14px;
             margin-bottom: 12px;
         }
 
@@ -917,12 +942,12 @@
         }
 
         .receipt-box-title {
-            font-size: 14px;
+            font-size: 13.5px;
             font-weight: 800;
-            color: #243b2e;
-            padding-bottom: 8px;
-            margin-bottom: 10px;
-            border-bottom: 1px solid #e4dfd5;
+            color: #1f2d3d;
+            padding-bottom: 7px;
+            margin-bottom: 9px;
+            border-bottom: 1px solid #d5dde4;
         }
 
         .receipt-info-table {
@@ -932,21 +957,21 @@
 
         .receipt-info-table td {
             padding: 4px 0;
-            font-size: 13.5px;
+            font-size: 13px;
             vertical-align: top;
-            color: #1f2421;
+            color: #1f2933;
         }
 
         .receipt-info-table td.r-label {
-            width: 130px;
-            color: #5c635e;
+            width: 128px;
+            color: #52606d;
             font-weight: 600;
         }
 
         .receipt-info-table td.r-colon {
             width: 16px;
             text-align: center;
-            color: #8c918d;
+            color: #7b8794;
         }
 
         .receipt-info-table td.r-val {
@@ -955,16 +980,16 @@
 
         .receipt-info-table td.r-val.bold {
             font-weight: 800;
-            color: #243b2e;
+            color: #1f2d3d;
         }
 
         .receipt-pay-item {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 8px 0;
-            border-bottom: 1px dashed #dcd6ca;
-            font-size: 13.5px;
+            padding: 7px 0;
+            border-bottom: 1px dashed #c8d2dc;
+            font-size: 13px;
         }
 
         .receipt-pay-item:first-of-type {
@@ -978,19 +1003,19 @@
 
         .receipt-pay-left {
             font-weight: 700;
-            color: #1f2421;
+            color: #1f2933;
         }
 
         .receipt-pay-right {
             font-weight: 700;
-            color: #1f2421;
+            color: #1f2933;
         }
 
         .receipt-summary-box {
-            border: 1px solid #d8d0c0;
-            border-radius: 14px;
-            background-color: #f9f4e8;
-            padding: 13px 14px;
+            border: 1px solid #b8c6d4;
+            border-radius: 12px;
+            background-color: #eaf1f8;
+            padding: 12px 14px;
         }
 
         .receipt-sum-row {
@@ -998,13 +1023,13 @@
             justify-content: space-between;
             align-items: center;
             padding: 4px 0;
-            font-size: 14.5px;
+            font-size: 14px;
             font-weight: 800;
-            color: #1f2421;
+            color: #1f2d3d;
         }
 
         .receipt-sum-row.positive span:last-child {
-            color: #237a4b;
+            color: #2b7a5b;
         }
 
         .receipt-thank-you {
@@ -1012,18 +1037,17 @@
             font-size: 13px;
             font-weight: 700;
             letter-spacing: 0.4px;
-            color: #8b6d32;
+            color: #3b6998;
             margin-top: 14px;
             margin-bottom: 0;
         }
 
-        /* Kartu Bukti Foto Pembayaran di dalam Bingkai Utama di bawah Terima Kasih */
         .receipt-photo-section {
             margin-top: 14px;
-            border: 1px solid #e4dfd5;
-            border-radius: 14px;
-            background-color: #faf9f6;
-            padding: 13px 14px;
+            border: 1px solid #d5dde4;
+            border-radius: 12px;
+            background-color: #f6f8fa;
+            padding: 12px 14px;
         }
 
         .receipt-photo-inner-wrap {
@@ -1033,7 +1057,7 @@
 
         .receipt-photo-frame {
             background-color: #ffffff;
-            border: 1.5px solid #e2ddd3;
+            border: 1.5px solid #b8c6d4;
             border-radius: 8px;
             padding: 6px 6px 8px 6px;
             max-width: 260px;
@@ -1053,9 +1077,18 @@
             text-align: center;
             font-size: 10.5px;
             font-weight: 700;
-            color: #1f2421;
+            color: #1f2933;
             line-height: 1.35;
             word-break: break-word;
+        }
+
+        @media (max-width: 400px) {
+            .chip-container {
+                padding-left: 0;
+            }
+            .form-row {
+                grid-template-columns: 96px 10px 1fr;
+            }
         }
     </style>
 </head>
@@ -1070,7 +1103,7 @@
     </div>
 </div>
 
-<!-- Sandbox Render JPG Gaya Soft Luxury Flat -->
+<!-- Sandbox Render JPG Gaya Slate Grid UI -->
 <div class="receipt-render-sandbox" id="receipt-sandbox"></div>
 
 <div class="app-container" id="capture-area">
@@ -1113,7 +1146,7 @@
                             <div class="date-display-wrap">
                                 <div class="date-formatted-view placeholder" id="tanggal-view">
                                     <span id="tanggal-text">Pilih tanggal kirim</span>
-                                    <span style="font-size:12px;color:#8c918d;">📅</span>
+                                    <span style="font-size:12px;color:#7b8794;">📅</span>
                                 </div>
                                 <input type="date" id="tanggal-picker" class="date-native-picker" onchange="handleDateChange(this.value)">
                             </div>
@@ -1759,7 +1792,6 @@
         showPopup("Terhapus", "Data pada kartu Informasi Pembayaran dan Kalkulator Cepat telah dihapus dan kolom diaktifkan kembali.");
     }
 
-    // Helper gambar kotak membulat untuk watermark
     function drawRoundedRect(ctx, x, y, w, h, r) {
         const radius = Math.min(r, w / 2, h / 2);
         ctx.beginPath();
@@ -1771,7 +1803,6 @@
         ctx.closePath();
     }
 
-    // Fitur Bukti Foto Pembayaran (Foto Kamera / Unggah Foto + Watermark Jelas & Terbaca + Bingkai Putih Sedang)
     function triggerPhotoInput(mode) {
         if (isPhotoSaved || !isDeliverySaved || !isCalcSaved) return;
         if (mode === "camera") {
@@ -1866,7 +1897,7 @@
                 const boxY = targetH - boxH - margin;
 
                 drawRoundedRect(ctx, boxX, boxY, boxW, boxH, Math.round(fontSize * 0.55));
-                ctx.fillStyle = "rgba(18, 22, 19, 0.84)";
+                ctx.fillStyle = "rgba(31, 45, 61, 0.86)";
                 ctx.fill();
 
                 ctx.fillStyle = "#ffffff";
@@ -2314,7 +2345,7 @@
         `;
 
         html2canvas(sandbox, {
-            backgroundColor: "#f6f4ef",
+            backgroundColor: "#eef2f5",
             scale: 2,
             useCORS: true
         }).then(canvas => {
